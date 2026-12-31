@@ -2,7 +2,7 @@
 
 **Finding a walking dog and 17 body points in ordinary phone videos, with models trained without external pretrained weights by a three-person team in Taiwan.**
 
-[中文說明](#中文說明) | [Technical report (PDF, English)](report/SkeleTrack-CK_technical_report_v1.0_EN.pdf) | [技術報告（PDF，中文）](report/SkeleTrack-CK_technical_report_v1.0_ZH.pdf)
+[中文說明](#中文說明) | [Technical report (PDF, English)](report/SkeleTrack-CK_technical_report_v1.1_EN.pdf) | [技術報告（PDF，中文）](report/SkeleTrack-CK_technical_report_v1.1_ZH.pdf)
 
 ![SkeleTrack-CK drawing a skeleton on a walking Australian Shepherd](images/demo.gif)
 
@@ -23,18 +23,20 @@ The letters C and K stand for Chen and Ko, the surnames of the team members.
 
 ## Results
 
-All pose models were given the same bounding boxes and scored on the same 1,456 paws from 45 dogs. Of these, 21 dogs (826 paws) were never used in training. The other 24 dogs also appear in our training data, so they were scored by cross-validation models that had not seen them. On the 21 unseen dogs alone, we scored 78.6 and SuperAnimal 76.3.
+All pose models were given the same bounding boxes and scored on the same 1,163 paws from 37 dogs. Of these, 20 dogs (746 paws) were never used in training. The other 17 dogs also appear in our training data, so they were scored by cross-validation models that had not seen them. On the 20 unseen dogs alone, we scored 76.7 and SuperAnimal 75.0.
+
+**Correction, December 31, 2026 (v1.1):** version 1.0 reported a score of 78.1 on 45 dogs. We later found that the models scoring 8 of those dogs had been trained on images of them. We removed the 8 dogs and recomputed the scores of all four models. Our score is now 76.2, and the conclusions about how we compare with the other models did not change. The report gives the details.
 
 | Pose model | Score | Accurate (error ≤ 5% of body length) | Gross error (> 20%) | Ours minus this model (95% CI) |
 |---|---:|---:|---:|---:|
-| **SkeleTrack-CK Pose** | **78.1** | 64.2% | 8.0% | |
-| SuperAnimal | 76.0 | 58.3% | 6.3% | +2.1 (−1.8 to +5.8) |
-| ViTPose++ (large) | 73.0 | 50.7% | **4.6%** | +5.1 (−0.1 to +10.0) |
-| RTMPose (medium) | 65.3 | 41.1% | 10.5% | +12.8 (+8.4 to +17.1) |
+| **SkeleTrack-CK Pose** | **76.2** | 61.7% | 9.2% | |
+| SuperAnimal | 75.8 | 57.6% | 5.9% | +0.4 (−3.9 to +4.6) |
+| ViTPose++ (large) | 72.2 | 49.6% | **5.2%** | +4.0 (−1.9 to +9.9) |
+| RTMPose (medium) | 64.9 | 39.9% | 10.1% | +11.3 (+6.2 to +16.3) |
 
 Score = (accurate% + 100 − gross error%) ÷ 2.
 
-**How to read this.** Our score is statistically indistinguishable from SuperAnimal and ViTPose++, and higher than RTMPose. ViTPose++ makes clearly fewer gross errors than we do. The labels follow our own annotation convention, which favors our model on the "accurate" column. After removing each model's constant placement offset, ViTPose++ scores 80.3 and ours 78.3, still within the margin of error. Ours is an ensemble of five models and the others are single models, so computing cost is not equal.
+**How to read this.** Our score is statistically indistinguishable from SuperAnimal and ViTPose++, and higher than RTMPose. ViTPose++ makes clearly fewer gross errors than we do. The labels follow our own annotation convention, which favors our model on the "accurate" column. After removing each model's constant placement offset, ViTPose++ scores 79.4, SuperAnimal 77.0 and ours 76.4, still within the margin of error. Ours is an ensemble of five models and the others are single models, so computing cost is not equal.
 
 ## Data
 
@@ -45,7 +47,7 @@ Score = (accurate% + 100 − gross error%) ÷ 2.
 ## Known limitations
 
 - **Owner-recorded videos are our weakest case.** On 199 paws from 6 dogs we scored 68.3, and SuperAnimal scored 76.6.
-- **Left and right legs get confused.** This caused 37 of the 60 gross errors on dogs never used in training.
+- **Left and right legs get confused.** This caused 37 of the 60 gross errors on the 20 dogs never used in training.
 - **The test set was reused** to compare earlier versions during development, so the results may be optimistic.
 - **We changed our acceptance criterion** after seeing the scores of earlier versions. The report explains how.
 - **Clinical value has not been shown.** We tested point positions and step counts, not whether disease can be detected.
@@ -75,7 +77,9 @@ SkeleTrack-CK is a research prototype. It does not diagnose, treat or prevent an
 
 我們想做的是讓狗跟自己的過去比，不一樣時提醒飼主。比人眼更早看出變化是長期目標，目前還沒有證明做得到。
 
-**成績**：同一組狗框、同一份考題（45 隻狗、1,456 個腳掌）下，我們的總分是 78.1，SuperAnimal 76.0、ViTPose++ 73.0、RTMPose 65.3。我們與 SuperAnimal、ViTPose++ 的差距在誤差範圍內，分不出高下；比 RTMPose 高。45 隻裡有 21 隻從未進過訓練；另外 24 隻也在訓練資料裡，由沒看過牠們的分組模型作答。ViTPose++ 的離譜錯誤明顯比我們少。
+**成績**：同一組狗框、同一份考題（37 隻狗、1,163 個腳掌）下，我們的總分是 76.2，SuperAnimal 75.8、ViTPose++ 72.2、RTMPose 64.9。我們與 SuperAnimal、ViTPose++ 的差距在誤差範圍內，分不出高下；比 RTMPose 高。37 隻裡有 20 隻從未進過訓練；另外 17 隻也在訓練資料裡，由沒看過牠們的分組模型作答。ViTPose++ 的離譜錯誤明顯比我們少。
+
+**更正（2026 年 12 月 31 日，第 1.1 版）**：第 1.0 版寫的是 45 隻狗、78.1 分。後來我們發現，其中 8 隻有影像被作答的模型練過，因此把這 8 隻拿掉，四個模型全部重算。我們的分數變成 76.2，與其他模型的高低結論不變，詳情寫在技術報告裡。
 
 **目前的弱點**：飼主自己拍的影片（68.3，SuperAnimal 是 76.6）、左右腳認錯。其他限制寫在技術報告裡。
 
