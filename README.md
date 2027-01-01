@@ -2,7 +2,7 @@
 
 **Finding a walking dog and 17 body points in ordinary phone videos, with models trained without external pretrained weights by a three-person team in Taiwan.**
 
-[中文說明](#中文說明) | [Technical report (PDF, English)](report/SkeleTrack-CK_technical_report_v1.1_EN.pdf) | [技術報告（PDF，中文）](report/SkeleTrack-CK_technical_report_v1.1_ZH.pdf)
+[中文說明](#中文說明) | [Technical report (PDF, English)](report/SkeleTrack-CK_technical_report_v1.2_EN.pdf) | [技術報告（PDF，中文）](report/SkeleTrack-CK_technical_report_v1.2_ZH.pdf)
 
 ![SkeleTrack-CK drawing a skeleton on a walking Australian Shepherd](images/demo.gif)
 
@@ -27,6 +27,8 @@ All pose models were given the same bounding boxes and scored on the same 1,163 
 
 **Correction, December 31, 2026 (v1.1):** version 1.0 reported a score of 78.1 on 45 dogs. We later found that the models scoring 8 of those dogs had been trained on images of them. We removed the 8 dogs and recomputed the scores of all four models. Our score is now 76.2, and the conclusions about how we compare with the other models did not change. The report gives the details.
 
+**Correction, January 1, 2027 (v1.2):** the training data contain 76 dogs, not "about 75". The images, the labels and all scores are unchanged.
+
 | Pose model | Score | Accurate (error ≤ 5% of body length) | Gross error (> 20%) | Ours minus this model (95% CI) |
 |---|---:|---:|---:|---:|
 | **SkeleTrack-CK Pose** | **76.2** | 61.7% | 9.2% | |
@@ -40,7 +42,7 @@ Score = (accurate% + 100 − gross error%) ÷ 2.
 
 ## Data
 
-- 1,689 training images of about 75 dogs, with 25,929 labeled points
+- 1,689 training images of 76 dogs, with 25,929 labeled points
 - Dogs reserved for testing are on a locked list, and a program checks the list before every training run
 - No external weights were used. For 55% of the training images, labeling started from points proposed by the public model RTMPose, and people then checked or corrected them
 
@@ -80,6 +82,8 @@ SkeleTrack-CK is a research prototype. It does not diagnose, treat or prevent an
 **成績**：同一組狗框、同一份考題（37 隻狗、1,163 個腳掌）下，我們的總分是 76.2，SuperAnimal 75.8、ViTPose++ 72.2、RTMPose 64.9。我們與 SuperAnimal、ViTPose++ 的差距在誤差範圍內，分不出高下；比 RTMPose 高。37 隻裡有 20 隻從未進過訓練；另外 17 隻也在訓練資料裡，由沒看過牠們的分組模型作答。ViTPose++ 的離譜錯誤明顯比我們少。
 
 **更正（2026 年 12 月 31 日，第 1.1 版）**：第 1.0 版寫的是 45 隻狗、78.1 分。後來我們發現，其中 8 隻有影像被作答的模型練過，因此把這 8 隻拿掉，四個模型全部重算。我們的分數變成 76.2，與其他模型的高低結論不變，詳情寫在技術報告裡。
+
+**更正（2027 年 1 月 1 日，第 1.2 版）**：訓練資料的狗數由「約 75 隻」改為 76 隻。影像、標註與所有成績都不變。
 
 **目前的弱點**：飼主自己拍的影片（68.3，SuperAnimal 是 76.6）、左右腳認錯。其他限制寫在技術報告裡。
 
